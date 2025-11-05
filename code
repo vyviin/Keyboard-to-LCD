@@ -1,0 +1,21 @@
+#include <LiquidCrystal.h>
+LiquidCrystal lcd = LiquidCrystal(12, 11, 5, 4, 3, 2);  // (RS, E, D4, D5, D6, D7)
+String str;
+
+void setup() {
+  lcd.begin(16, 2);
+  Serial.begin(9600);
+
+}
+
+void loop() {
+  while (Serial.available() == 0) {
+    // Wait for input from serial monitor
+  }
+  char c = Serial.read(); // Read the input
+  str += c;
+  lcd.setCursor(0, 0);
+  lcd.print(str);
+  // lcd.scrollDisplayLeft();
+  // delay(500);
+}
